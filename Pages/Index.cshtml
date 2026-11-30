@@ -1,0 +1,19 @@
+@page
+@model KeycloakStudentDemo.Pages.IndexModel
+@{
+    ViewData["Title"] = "Welcome";
+}
+<section class="hero">
+    <div class="eyebrow">IDENTITY DEMO</div>
+    <h1>A secure sign-in for your student portal.</h1>
+    <p>Authenticate with Keycloak, then view a protected student dashboard and the claims returned for your account.</p>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="button" asp-page="/Student/Index">Open dashboard <span>→</span></a>
+    }
+    else
+    {
+        <a class="button" href="/login?returnUrl=%2FStudent">Continue with Keycloak <span>→</span></a>
+    }
+    <div class="flow"><span>01 &nbsp; Sign in</span><i></i><span>02 &nbsp; Verify identity</span><i></i><span>03 &nbsp; Open portal</span></div>
+</section>

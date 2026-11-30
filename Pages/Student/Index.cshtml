@@ -1,0 +1,21 @@
+@page
+@model KeycloakStudentDemo.Pages.Student.IndexModel
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+<div class="dashboard-heading">
+    <div><div class="eyebrow">STUDENT PORTAL / OVERVIEW</div><h1>Welcome, @Model.DisplayName</h1><p>Your demo dashboard is ready. You signed in through Keycloak.</p></div>
+    <div class="avatar">@Model.Initials</div>
+</div>
+<div class="cards">
+    <section class="card welcome-card"><div class="card-icon">✦</div><div class="eyebrow">AUTHENTICATED SESSION</div><h2>You’re signed in</h2><p>This page requires an authenticated Keycloak session. Your ASP.NET Core app stores the session in a secure, HTTP-only cookie.</p><div class="pill"><span></span> Identity verified</div></section>
+    <section class="card"><div class="eyebrow">PROFILE</div><h2>@Model.DisplayName</h2><dl><dt>Email</dt><dd>@(Model.Email ?? "Not provided")</dd><dt>Username</dt><dd>@(Model.Username ?? "Not provided")</dd><dt>Subject</dt><dd class="mono">@Model.Subject</dd></dl></section>
+</div>
+<section class="card claims-card"><div class="claims-heading"><div><div class="eyebrow">OPENID CONNECT</div><h2>Claims received</h2></div><span class="count">@Model.Claims.Count claims</span></div><p class="muted">These are the claims available to this application after sign-in.</p>
+    <div class="table-wrap"><table><thead><tr><th>CLAIM TYPE</th><th>VALUE</th></tr></thead><tbody>
+    @foreach (var claim in Model.Claims)
+    {
+        <tr><td><code>@claim.Type</code></td><td>@claim.Value</td></tr>
+    }
+    </tbody></table></div>
+</section>
